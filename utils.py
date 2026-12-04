@@ -1,22 +1,23 @@
-"""Funções auxiliares para entrada e validação de dados."""
+"""Funções que serão usadas em todas as outras. Funções genéricas"""
 
 from datetime import date
 
 
 def ler_opcao(mensagem, opcoes_validas):
+    opcoes_validas = {opcao.lower() for opcao in opcoes_validas}
+
     while True:
-        valor = input(mensagem).strip()
+        valor = input(mensagem).strip().lower()
         if valor in opcoes_validas:
             return valor
         print("Opção inválida. Favor digitar uma das opções listadas acima.")
-
 
 def ler_texto_obrigatorio(mensagem):
     while True:
         valor = input(mensagem).strip()
         if valor:
             return valor
-        print("Este campo é obrigatório.")
+        print("Campo obrigatório.")
 
 
 def ler_data(mensagem, permitir_vazio=False):
@@ -27,15 +28,15 @@ def ler_data(mensagem, permitir_vazio=False):
         try:
             return date.fromisoformat(valor)
         except ValueError:
-            print("Data inválida. Use o formato AAAA-MM-DD (ex.: 2026-12-04).")
+            print("Data inválida. Favor usar o formato américano AAAA-MM-DD (ex.: 2026-12-01).")
 
 
 def confirmar(mensagem):
-    return ler_opcao(f"{mensagem} (s/n): ", {"s", "n"}).lower() == "s"
+    return ler_opcao(f"{mensagem} (s/n): ", {"s", "n"}) == "s"
 
 
 def formatar_data(valor):
-    return valor.strftime("%d/%m/%Y") if valor else "Não informada"
+    return valor.strftime("%d/%m/%Y") if valor else "Não informado"
 
 
 def localizar_por_id(registros, identificador):
@@ -49,7 +50,7 @@ def proximo_id(registros):
 
 def selecionar_registro(registros, descricao):
     if not registros:
-        print(f"Nenhum(a) {descricao} cadastrado(a).")
+        print(f"Nenhum(a) {descricao} cadastrado.")
         return None
     for item in registros:
         print(f"ID {item['id']} - {item['nome']}")

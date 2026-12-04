@@ -1,4 +1,4 @@
-"""Cadastro e manutenção de membros e seus ministérios."""
+"""Cadastro e manutenção dos membros e de ministérios."""
 
 from utils import confirmar, ler_texto_obrigatorio, proximo_id, selecionar_registro
 

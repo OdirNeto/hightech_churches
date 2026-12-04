@@ -2,6 +2,7 @@
 
 from datetime import timedelta
 
+from programacao import eventos_na_data
 from utils import (
     confirmar,
     formatar_data,

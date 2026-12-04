@@ -1,4 +1,4 @@
-"""Ponto de entrada do sistema HighTech Churches."""
+"""Inicio do sistema HighTech Churches"""
 
 from datetime import date
 
@@ -22,7 +22,7 @@ from visitantes import (
 
 def menu_crud(titulo, opcoes, funcoes, dados):
     while True:
-        print(f"\n=== {titulo.upper()} ===")
+        print(f"\n=== {titulo.upper()} ===\n")
         for numero, descricao in opcoes:
             print(f"{numero}. {descricao}")
         print("0. Voltar")
@@ -67,7 +67,7 @@ def menu_programacao(dados):
 
 def menu_acompanhamento(visitantes, eventos):
     while True:
-        print("\n=== ACOMPANHAMENTO DE VISITANTES ===")
+        print("\n=== ACOMPANHAMENTO DE VISITANTES ===\n")
         print("1. Ver contatos pendentes para hoje")
         print("2. Marcar contato como concluído")
         print("0. Voltar")
@@ -90,13 +90,14 @@ def main():
     while True:
         print("""
         === HIGH TECH CHURCHES ===
+
         1. Gerenciar membros
         2. Gerenciar visitantes
         3. Gerenciar programações
         4. Acompanhamento de visitantes
         0. Sair
         """)
-        escolha = ler_opcao("Escolha uma opção: ", {"0", "1", "2", "3", "4"})
+        escolha = ler_opcao("        Escolha uma opção: ", {"0", "1", "2", "3", "4"})
         if escolha == "0":
             print("Obrigado por usar nosso sistema. Até logo!")
             break
