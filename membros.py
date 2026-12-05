@@ -1,6 +1,6 @@
 """Cadastro e manutenção dos membros e de ministérios."""
 
-from utils import confirmar, ler_texto_obrigatorio, proximo_id, selecionar_registro
+from utils import confirmar, ler_texto_obrigatorio, proximo_id, selecionar_registro, ler_opcao
 
 
 def cadastrar_membro(dados):
@@ -20,19 +20,19 @@ def cadastrar_membro(dados):
         "ministerios": ministerios, "situacao": "ativo",
     }
     membros.append(membro)
-    print(f"Membro {nome} cadastrado com sucesso. ID: {membro['id']}")
+    print(f"\nMembro {nome} cadastrado com sucesso. ID: {membro['id']}\n")
 
 
 def consultar_membros(dados):
     membros = dados["membros"]
     if not membros:
-        print("Nenhum membro cadastrado.")
+        print("\nNenhum membro cadastrado.\n")
         return
     filtro = ler_opcao("Exibir (1) ativos, (2) inativos ou (3) todos? ", {"1", "2", "3"})
     situacao = {"1": "ativo", "2": "inativo", "3": None}[filtro]
     encontrados = [m for m in membros if situacao is None or m["situacao"] == situacao]
     if not encontrados:
-        print("Nenhum membro encontrado para esse filtro.")
+        print("\nNenhum membro encontrado para esse filtro.\n")
     for membro in encontrados:
         print(f"\nID: {membro['id']} | {membro['nome']} | {membro['telefone']} | {membro['situacao']}")
         for vinculo in membro["ministerios"]:
@@ -62,7 +62,7 @@ def alterar_membro(dados):
                 break
         membro["ministerios"] = novos
     membro["situacao"] = "inativo" if confirmar("Marcar membro como inativo?") else "ativo"
-    print("Membro alterado com sucesso.")
+    print("\nMembro alterado com sucesso.\n")
 
 
 def excluir_membro(dados):
@@ -70,4 +70,4 @@ def excluir_membro(dados):
     membro = selecionar_registro(membros, "membro")
     if membro and confirmar(f"Confirma excluir {membro['nome']}?"):
         membros.remove(membro)
-        print("Membro excluído.")
+        print("\nMembro excluído.\n")

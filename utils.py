@@ -12,6 +12,7 @@ def ler_opcao(mensagem, opcoes_validas):
             return valor
         print("Opção inválida. Favor digitar uma das opções listadas acima.")
 
+
 def ler_texto_obrigatorio(mensagem):
     while True:
         valor = input(mensagem).strip()

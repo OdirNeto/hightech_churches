@@ -68,7 +68,7 @@ def menu_programacao(dados):
 def menu_acompanhamento(visitantes, eventos):
     while True:
         print("\n=== ACOMPANHAMENTO DE VISITANTES ===\n")
-        print("1. Ver contatos pendentes para hoje")
+        print("1. Ver contatos pendentes ou atrasados")
         print("2. Marcar contato como concluído")
         print("0. Voltar")
         escolha = ler_opcao("Escolha uma opção: ", {"0", "1", "2"})
@@ -81,7 +81,7 @@ def menu_acompanhamento(visitantes, eventos):
 
 
 def main():
-    # Os dados ficam apenas nestas listas e são perdidos ao encerrar o programa.
+    # Os dados ficam apenas aqui nessas listas e é perdido quando encerra o programa.
     dados = {
         "membros": [],
         "visitantes": [],
@@ -99,7 +99,7 @@ def main():
         """)
         escolha = ler_opcao("        Escolha uma opção: ", {"0", "1", "2", "3", "4"})
         if escolha == "0":
-            print("Obrigado por usar nosso sistema. Até logo!")
+            print("\nObrigado por usar nosso sistema. Até logo!\n")
             break
         if escolha == "1":
             menu_membros(dados)

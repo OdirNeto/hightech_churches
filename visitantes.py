@@ -2,7 +2,7 @@
 
 from datetime import timedelta
 
-from programacao import eventos_na_data
+from programacao import proximos_eventos
 from utils import (
     confirmar,
     formatar_data,
@@ -15,7 +15,7 @@ from utils import (
 
 def cadastrar_visitante(dados):
     visitantes = dados["visitantes"]
-    print("\n--- Cadastro de visitante ---")
+    print("\n--- Cadastro de visitante ---\n")
     nome = ler_texto_obrigatorio("Nome: ")
     telefone = input("Telefone (opcional): ").strip()
     data_visita = ler_data("Data da visita (AAAA-MM-DD): ")
@@ -27,7 +27,7 @@ def cadastrar_visitante(dados):
         "observacoes": observacoes, "contato_concluido": False,
     }
     visitantes.append(visitante)
-    print(f"Visitante {nome} cadastrado. ID: {visitante['id']}")
+    print(f"\nVisitante {nome} cadastrado. ID: {visitante['id']}\n")
 
 
 def consultar_visitantes(dados):
@@ -69,48 +69,72 @@ def alterar_visitante(dados):
     observacoes = input("Novas observações (Enter mantém): ").strip()
     if observacoes:
         visitante["observacoes"] = observacoes
-    print("Visitante alterado com sucesso.")
+    print("\nDados do visitante alterado com sucesso.\n")
 
 
 def excluir_visitante(dados):
     visitantes = dados["visitantes"]
     visitante = selecionar_registro(visitantes, "visitante")
-    if visitante and confirmar(f"Confirma excluir {visitante['nome']}?"):
+    if visitante and confirmar(f"Confirma a exclusão de {visitante['nome']}?"):
         visitantes.remove(visitante)
-        print("Visitante excluído.")
+        print("\nVisitante excluído.\n")
 
 
 def contatos_pendentes(visitantes, eventos, hoje):
-    pendentes = [
-        v for v in visitantes
-        if v["data_visita"] + timedelta(days=1) == hoje
-        and not v["contato_concluido"]
-        and v["telefone"]
-        and v["autorizou_contato"]
-    ]
+    pendentes = []
+    for visitante in visitantes:
+        data_prevista = visitante["data_visita"] + timedelta(days=1)
+        if (
+            data_prevista <= hoje
+            and not visitante["contato_concluido"]
+            and visitante["telefone"]
+            and visitante["autorizou_contato"]
+        ):
+            pendentes.append((visitante, data_prevista))
+
+    pendentes.sort(key=lambda item: item[1])
     if not pendentes:
-        print("Não há contatos autorizados pendentes para hoje.")
+        print("\nNão há contatos autorizados pendentes ou atrasados.\n")
         return
-    agenda = eventos_na_data(eventos, hoje)
-    for visitante in pendentes:
+
+    agenda = proximos_eventos(eventos, hoje)
+    for visitante, data_prevista in pendentes:
         print(f"\nContato sugerido para {visitante['nome']} ({visitante['telefone']}):")
+        if data_prevista < hoje:
+            dias_atraso = (hoje - data_prevista).days
+            print(f"Contato previsto para {formatar_data(data_prevista)} (atrasado há {dias_atraso} dia(s)).")
+        else:
+            print(f"Contato previsto para hoje ({formatar_data(data_prevista)}).")
+
         mensagem = (
-            f"Olá, {visitante['nome']}! Agradecemos sua visita. Você será sempre bem-vindo(a) à igreja."
+            f"Olá, {visitante['nome']}! Agradecemos sua visita. "
+            "Você será sempre bem-vindo(a) à igreja."
         )
         if agenda:
-            mensagem += " Confira a programação de hoje: " + "; ".join(
-                f"{evento['nome']} às {evento['horario']} ({evento['local']})"
-                for evento in agenda
-            ) + "."
+            mensagem += " Confira os próximos eventos da igreja: "
+            detalhes = []
+            for evento, data_evento in agenda:
+                detalhe = f"{evento['nome']}"
+                if data_evento:
+                    detalhe += f" em {formatar_data(data_evento)}"
+                elif evento["frequencia_personalizada"]:
+                    detalhe += (
+                        f" (recorrência: {evento['frequencia_personalizada']}; "
+                        "próxima data a confirmar)"
+                    )
+                detalhe += f" às {evento['horario']} ({evento['local']})"
+                detalhes.append(detalhe)
+            mensagem += "; ".join(detalhes) + "."
         else:
-            mensagem += " Entre em contato conosco para saber mais sobre nossa programação."
+            mensagem += " No momento, não há eventos cadastrados para os próximos 90 dias."
         print(mensagem)
         print("(Sugestão para envio manual; o programa não envia mensagens.)")
-
 
 def concluir_contato(visitantes):
     elegiveis = [v for v in visitantes if v["telefone"] and v["autorizou_contato"]]
     visitante = selecionar_registro(elegiveis, "visitante com contato autorizado")
     if visitante:
         visitante["contato_concluido"] = True
-        print("Acompanhamento marcado como concluído.")
+        print("\nAcompanhamento marcado como concluído.\n")
+
+

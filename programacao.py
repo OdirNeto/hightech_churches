@@ -62,13 +62,13 @@ def ler_evento(eventos, existente=None):
 def cadastrar_evento(dados):
     evento = ler_evento(dados["eventos"])
     dados["eventos"].append(evento)
-    print(f"Evento {evento['nome']} cadastrado com sucesso. ID: {evento['id']}")
+    print(f"\nEvento {evento['nome']} cadastrado com sucesso. ID: {evento['id']}\n")
 
 
 def consultar_eventos(dados):
     eventos = dados["eventos"]
     if not eventos:
-        print("Nenhum evento cadastrado.")
+        print("\nNenhum evento cadastrado.\n")
         return
     for evento in sorted(eventos, key=lambda item: item["data_inicio"]):
         if evento["repetido"]:
@@ -91,7 +91,7 @@ def alterar_evento(dados):
     if evento:
         atualizado = ler_evento(dados["eventos"], evento)
         evento.update(atualizado)
-        print("Evento alterado com sucesso.")
+        print("\nEvento alterado com sucesso.\n")
 
 
 def excluir_evento(dados):
@@ -99,7 +99,7 @@ def excluir_evento(dados):
     evento = selecionar_registro(eventos, "evento")
     if evento and confirmar(f"Confirma excluir {evento['nome']}?"):
         eventos.remove(evento)
-        print("Evento excluído.")
+        print("\nEvento excluído.\n")
 
 
 def _somar_meses(data, quantidade):
@@ -130,9 +130,41 @@ def evento_ocorre_em(evento, dia):
     if frequencia == "mensal":
         meses = (dia.year - inicio.year) * 12 + dia.month - inicio.month
         return meses >= 0 and _somar_meses(inicio, meses) == dia
-    # Frequências personalizadas são exibidas no cadastro, mas não calculadas automaticamente.
+    # Frequências personalizadas são exibidas no cadastro, mas não sao calculadas automaticamente.
     return False
 
 
 def eventos_na_data(eventos, dia):
     return [evento for evento in eventos if evento_ocorre_em(evento, dia)]
+
+
+def proximos_eventos(eventos, a_partir_de, limite=5, horizonte_dias=90):
+    """Retorna até cinco eventos próximos dentro dos próximos 90 dias.
+
+    Cada item tem 2 (evento, data_da_ocorrencia). Pra recorrências
+    personalizadas o sistema não consegue
+    calcular automaticamente a descrição em texto.
+    """
+    proximos = []
+    ultimo_dia = a_partir_de + timedelta(days=horizonte_dias)
+
+    for evento in eventos:
+        if evento["repetido"] and evento["frequencia"] == "outra":
+            fim = evento["data_fim"]
+            if fim and fim < a_partir_de:
+                continue
+            if evento["data_inicio"] > ultimo_dia:
+                continue
+            data_prevista = evento["data_inicio"] if evento["data_inicio"] >= a_partir_de else None
+            proximos.append((evento, data_prevista))
+            continue
+
+        dia = a_partir_de
+        while dia <= ultimo_dia:
+            if evento_ocorre_em(evento, dia):
+                proximos.append((evento, dia))
+                break
+            dia += timedelta(days=1)
+
+    proximos.sort(key=lambda item: item[1] or (ultimo_dia + timedelta(days=1)))
+    return proximos[:limite]
