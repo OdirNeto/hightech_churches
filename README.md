@@ -85,7 +85,7 @@ Os prompts abaixo são versões organizadas e adaptadas das solicitações feita
 
 **Prompt:**
 
-> Com base nos arquivos e funcionalidades do projeto HighTech Churches, crie um README.md em português com objetivo, funcionalidades, requisitos, instruções de execução, organização dos módulos, armazenamento dos dados e uma seção sobre uso de IA com três prompts, seus objetivos e resultados. Descreva também as limitações reais do sistema.
+> Com base nos arquivos e funcionalidades do projeto HighTech Churches, crie um README.md em português com objetivo, funcionalidades, requisitos, instruções de execução, organização dos módulos, armazenamento dos dados e uma seção sobre uso de IA com três prompts que usei durante o projeto, seus objetivos e resultados. Descreva também as limitações reais do sistema.
 
 **Objetivo:** documentar o projeto para que colegas e professor entendam sua finalidade, organização e forma de execução.
 
@@ -95,12 +95,8 @@ Os prompts abaixo são versões organizadas e adaptadas das solicitações feita
 
 **Prompt:**
 
-> O enunciado pede pelo menos três prompts usados durante o desenvolvimento, com objetivo e resultado. Organize uma seção para o README com um prompt para a regra de negócio, um para a criação do README e um para explicar a própria etapa de uso de IA. Deixe claro quando os textos forem versões adaptadas, e não transcrições literais.
+> O enunciado pede pelo menos três prompts usados durante o desenvolvimento, com objetivo e resultado. Organize uma seção para o README com o prompt que usei para a regra de negócio, o prompt para a criação do README e um para explicar a própria etapa de uso de IA. Deixe claro quando os textos forem versões adaptadas, e não transcrições literais.
 
 **Objetivo:** atender ao requisito acadêmico de documentar o uso de IA e explicar o propósito de cada interação.
 
 **Resultado:** a seção apresenta os três prompts, explica por que cada um foi usado e resume o resultado. A própria IA foi usada para organizar e explicar a documentação de seu uso, de forma transparente sobre a adaptação dos textos.
-
-## Observação acadêmica
-
-A equipe deve revisar o código, executar o sistema e compreender as funcionalidades antes da apresentação. O uso de IA serviu como apoio; as decisões e a validação final do projeto cabem aos integrantes do grupo.
